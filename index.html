@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- 
+* me da tres opciones de letra
+* reproduce audio de la letra que tengo que elegir 
+* si falla reproduce un audio de fallo o sino se ilumina de color rojo los borde del boton de la opcion
+* para avanzar a la siguente palabra hay que acertar la letra
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>juego abecedario</title>
+    <style>
+
+        header{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px; /* puedes ajustar */
+            background-color: rgba(255, 255, 255, 0);
+            
+        }
+
+        body {
+            display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+  height: 100vh;           /* altura completa de la ventana para que se note el centrado vertical */
+  margin: 0;               /* eliminar márgenes predeterminados */
+  padding: 0;
+  flex-direction: column;  /* apilar los hijos en columna */
+  gap: 20px;               /* espacio entre los contenedores */
+
+  background-image: url('/webIdioma/imagenes/fondoMario.jpg');
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: contain; /* Muestra toda la imagen sin recortes */
+  background-color: black; /* Opcional: relleno si la imagen no llena */
+  height: 100vh;
+}
+        .contenedor{
+            display: flex;
+            justify-content: center; /* centra horizontalmente */
+            align-items: center;     /* centra verticalmente */
+            /*background-color: aqua;
+            border: 1px solid black;*/
+            width: 500px;
+            
+        }
+
+        .boton{
+            height: 100px;
+            width: 100px;
+            background-color: transparent;
+            background-image: url('/webIdioma/imagenes/texturaBoton.png');
+            background-repeat: no-repeat;      /* no repetir la imagen */
+            background-size: 180px 180px;            /* escala la imagen para cubrir todo el botón */
+            background-position: center;       /* centra la imagen */
+            color: white;
+            border: none;                   /* sin borde */
+            /*border: 1px solid #333;*/
+            padding: 10px 20px;
+            font-size:30px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+
+            animation: flotar 2s ease-in-out infinite;
+
+
+        }
+
+        .boton.visible {
+            opacity: 1;
+            }
+
+        #botonSiguiente{
+            height: 50px;
+            width: 150px;   
+        }
+
+        #repetirAudio{
+            background-color: rgba(255, 255, 255, 0.233);
+        }
+
+
+        @keyframes flotar {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+#reiniciarJuego{
+            height: 100px;
+            width: 250px; 
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header>JUEGO
+
+        <div id="imgVidas"></div>
+    </header>
+    <div class="contenedor" id="contenedorBotones"> </div>
+    <!--<div id="mostrarLetra"></div>-->
+    <button id="repetirAudio">🔁 Repetir audio</button>
+    <button id="botonSiguiente">siguiente</button>
+
+    <!-- Botón que aparecerá solo al terminar el juego -->
+<button id="reiniciarJuego" style="display: none;">Reiniciar Juego</button>
+
+    
+</body>
+<script src="logica.js"></script>
+
+</html>
